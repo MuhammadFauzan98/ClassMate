@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassMate - {{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-container">
+                <a href="{{ url_for('students') }}" class="app-logo">ClassMate</a>
+                <nav class="nav-links">
+                    <a href="{{ url_for('students') }}">Students</a>
+                    <a href="{{ url_for('mark_attendance') }}">Mark Attendance</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="max-width: 500px;">
+        <h1>{{ title }}</h1>
+        
+        <!-- The action_url variable is set in app.py to either the add or edit route -->
+        <form action="{{ action_url }}" method="post">
+            
+            <div class="form-group">
+                <label for="name">Student Full Name:</label>
+                <!-- Pre-fills the name field if the 'student' object exists (i.e., if editing) -->
+                <input type="text" id="name" name="name" 
+                       value="{{ student['name'] if student else '' }}" 
+                       required placeholder="e.g., Jane Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="class">Class/Grade:</label>
+                <!-- Pre-fills the class field if the 'student' object exists (i.e., if editing) -->
+                <input type="text" id="class" name="class" 
+                       value="{{ student['class'] if student else '' }}" 
+                       required placeholder="e.g., 10th Grade">
+            </div>
+
+            <button type="submit" class="btn-primary">
+                {{ 'Save Changes' if student else 'Add Student' }}
+            </button>
+            <a href="{{ url_for('students') }}" class="action-link" style="margin-top: 10px; text-align: center; background-color: #6c757d;">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

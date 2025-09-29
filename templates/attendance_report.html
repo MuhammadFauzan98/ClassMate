@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassMate - Attendance Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-container">
+                <a href="{{ url_for('students') }}" class="app-logo">ClassMate</a>
+                <nav class="nav-links">
+                    <a href="{{ url_for('students') }}">Students</a>
+                    <a href="{{ url_for('mark_attendance') }}">Mark Attendance</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Attendance Report</h1>
+        <p style="text-align: center; font-size: 1.2rem; font-weight: 600;">
+            <span style="color: var(--primary-color);">{{ student['name'] }}</span> ({{ student['class'] }})
+        </p>
+
+        <div class="report-section">
+            <div class="percentage-box">
+                <h2>Attendance Percentage</h2>
+                <strong>{{ '%.1f'|format(attendance_percent) }}%</strong>
+                <p>Present: {{ present_days }} / Total Days Tracked: {{ total_days }}</p>
+            </div>
+        </div>
+
+        <div class="report-section" style="margin-top: 30px;">
+            <h2>Absent Dates</h2>
+            {% if absent_dates %}
+                <ul class="absent-list">
+                    {% for date in absent_dates %}
+                        <li>{{ date['date'] }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p style="text-align: center; color: var(--success-color); font-weight: 500;">
+                    🎉 Perfect record! No absent dates recorded.
+                </p>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{{ url_for('students') }}" class="action-link" style="background-color: var(--primary-color);">Back to Students</a>
+        </div>
+    </div>
+</body>
+</html>

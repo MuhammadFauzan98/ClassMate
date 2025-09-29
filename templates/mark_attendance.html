@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassMate - Mark Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-container">
+                <a href="{{ url_for('students') }}" class="app-logo">ClassMate</a>
+                <nav class="nav-links">
+                    <a href="{{ url_for('students') }}">Students</a>
+                    <a href="{{ url_for('mark_attendance') }}">Mark Attendance</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Mark Class Attendance</h1>
+        <form action="{{ url_for('mark_attendance') }}" method="post">
+            <div class="form-group">
+                <label for="date">Attendance Date:</label>
+                <!-- Use 'today' variable passed from Flask if available -->
+                <input type="date" id="date" name="date" value="{{ today if today else '' }}" required>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Student Name</th>
+                        <th style="width: 50%;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student['name'] }}</td>
+                        <td>
+                            <!-- CRITICAL FIX: The name attribute is now unique (status_<student_id>). -->
+                            <!-- This allows all statuses to be submitted simultaneously. -->
+                            <div class="radio-group">
+                                <label>
+                                    <input type="radio" name="status_{{ student['id'] }}" value="Present" required> Present
+                                </label>
+                                <label>
+                                    <input type="radio" name="status_{{ student['id'] }}" value="Absent" required> Absent
+                                </label>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="btn-primary">Submit Attendance for All</button>
+        </form>
+    </div>
+</body>
+</html>
