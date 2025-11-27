@@ -21,17 +21,9 @@
 
     <div class="container">
         <h1>Student Directory</h1>
-        
-        <!-- Display cleanup/CRUD success/error message -->
-        {% if cleanup_message %}
-            <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; text-align: center; border: 1px solid #c3e6cb;">
-                {{ cleanup_message }}
-            </div>
-        {% endif %}
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
             <a href="{{ url_for('mark_attendance') }}" class="action-link">Mark Today's Attendance</a>
-            <!-- Link to Add New Student form -->
             <a href="{{ url_for('add_student') }}" class="action-link" style="background-color: var(--success-color);">Add New Student</a>
             <a href="{{ url_for('cleanup_students') }}" class="action-link" style="background-color: #dc3545;">Clean Up Duplicates</a>
         </div>
@@ -52,15 +44,11 @@
                     <td>{{ student['id'] }}</td>
                     <td>{{ student['name'] }}</td>
                     <td>{{ student['class'] }}</td>
-                    <td>
-                        <a href="{{ url_for('attendance_report', student_id=student['id']) }}">View Report</a>
-                    </td>
+                    <td><a href="{{ url_for('attendance_report', student_id=student['id']) }}">View Report</a></td>
                     <td style="display: flex; gap: 10px;">
-                        <!-- Link to Edit Student form -->
                         <a href="{{ url_for('edit_student', student_id=student['id']) }}" class="action-link" style="padding: 5px 10px; background-color: #ffc107; color: #333;">Edit</a>
 
-                        <!-- Delete Button uses a POST request for safety -->
-                        <form method="POST" action="{{ url_for('delete_student', student_id=student['id']) }}" onsubmit="return confirm('WARNING: Are you sure you want to delete {{ student.name }}? This will also remove all their attendance records.');">
+                        <form method="POST" action="{{ url_for('delete_student', student_id=student['id']) }}" onsubmit="return confirm('WARNING: Are you sure you want to delete {{ student.name }}?');">
                             <button type="submit" class="action-link" style="padding: 5px 10px; background-color: #dc3545; color: white; border: none; cursor: pointer;">Delete</button>
                         </form>
                     </td>
